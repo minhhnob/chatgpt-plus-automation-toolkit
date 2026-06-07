@@ -43,6 +43,27 @@ python main.py --mode session-export
 python main.py --mode free-register --count 10 --workers 5
 ```
 
+## 可选：越南语 reverse-skill 代理集成
+
+如果你希望在同一工作区里给 `codex -p ctf` 或其他 agent 增加一个**兼容且带回退**的越南语 `reverse-skill` 代理层，可以使用本仓库新增的可选脚本：
+
+```bash
+python reverse_skill_proxy.py --bundle-dir .reverse-skill-proxy --workspace-root .
+```
+
+它会：
+
+- 从本机已有的 Hermes skills 中同步：
+  - `~/.hermes-shop/skills/reverse-skill`
+  - `~/.hermes-shop/skills/ctf-sandbox-orchestrator`
+- 生成：
+  - `.reverse-skill-proxy/ROUTER.vi.md`
+  - `.reverse-skill-proxy/MANIFEST.json`
+  - `AGENTS.md`（workspace 级代理说明）
+- 如果本机没有这些 skills，也不会中断主流程，而是保留 manifest 并回退到默认工作流
+
+详细说明见：`docs/reverse-skill-vi-integration.md`
+
 ## 目录结构
 
 ```

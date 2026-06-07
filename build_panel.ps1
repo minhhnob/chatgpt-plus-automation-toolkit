@@ -123,7 +123,7 @@ foreach ($dir in $CopyDirs) {
     }
 }
 
-$CopyFiles = @(".env", "config.yaml", "recaptcha_solver.py", "get_oauth_rt.py", "README.md")
+$CopyFiles = @(".env", "config.yaml", "recaptcha_solver.py", "get_oauth_rt.py", "README.md", "reverse_skill_proxy.py", "AGENTS.md")
 foreach ($file in $CopyFiles) {
     $src = Join-Path $ProjectRoot $file
     $runtimeBackup = Join-Path $RuntimeBackupRoot $file
@@ -135,6 +135,16 @@ foreach ($file in $CopyFiles) {
         Write-Host "[build] Copy file $file"
         Copy-Item -LiteralPath $src -Destination (Join-Path $DistRoot $file) -Force
     }
+}
+
+$DocsTargetDir = Join-Path $DistRoot "docs"
+if (-not (Test-Path $DocsTargetDir)) {
+    New-Item -ItemType Directory -Path $DocsTargetDir -Force | Out-Null
+}
+$ReverseSkillDoc = Join-Path $ProjectRoot "docs\reverse-skill-vi-integration.md"
+if (Test-Path $ReverseSkillDoc) {
+    Write-Host "[build] Copy reverse-skill integration doc"
+    Copy-Item -LiteralPath $ReverseSkillDoc -Destination (Join-Path $DocsTargetDir "reverse-skill-vi-integration.md") -Force
 }
 
 # Restore preserved runtime state with highest priority.
