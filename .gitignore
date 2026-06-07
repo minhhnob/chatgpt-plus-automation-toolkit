@@ -24,6 +24,7 @@ output/
 输出/
 profiles/
 data/
+.reverse-skill-proxy/
 账号输入/
 浏览器插件版 可用于替换流程一/profiles/
 浏览器插件版 可用于替换流程一/worker_profiles/
